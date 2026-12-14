@@ -1,0 +1,28 @@
+[package]
+name = "laya-gateway"
+version = "3.2.0"
+description = "Cross-platform desktop tray app and Rust HTTP gateway for Laya"
+authors = ["Laya Gateway Contributors"]
+license = "Apache-2.0"
+repository = "https://github.com/sara-sarsh/laya-gateway"
+edition = "2021"
+
+[lib]
+name = "laya_gateway_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+bytes = "1"
+dirs = "6"
+http = "1"
+http-body = "1"
+http-body-util = "0.1"
+httparse = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = ["tray-icon"] }
+tokio = { version = "1", features = ["full"] }
