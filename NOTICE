@@ -1,0 +1,9 @@
+Laya Gateway
+Copyright 2026 Laya Gateway Contributors
+
+This product includes software licensed under the Apache License, Version 2.0.
+
+Upstream & Core Dependencies:
+- Laya (`laya`, convaiinnovations/laya) — Apache License 2.0
+  Provides the System 1 decision router and calibrated model inference runtime.
+- Tauri v2 (`tauri`), FastAPI (`fastapi`), httpx (`httpx`), and Pydantic (`pydantic`) — MIT / Apache-2.0.

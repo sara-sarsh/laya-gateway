@@ -1,0 +1,40 @@
+name: Bug Report
+description: Report a bug in Laya Gateway, the Desktop app, or the Antigravity plugin
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for reporting an issue! Please fill out the details below so we can reproduce it quickly.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Antigravity Plugin (laya-gateway)
+        - Desktop App (macOS / Windows Tauri)
+        - Python FastAPI Backend (server.py)
+        - Python SDK (LayaClient)
+        - Documentation
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating System & Architecture
+      placeholder: e.g., macOS 15 (Apple Silicon), Windows 11 x64, Ubuntu 24.04
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Include sample input / command or gateway logs (strip any API keys before pasting).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true

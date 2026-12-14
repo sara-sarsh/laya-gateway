@@ -1,0 +1,64 @@
+name: Release Laya Gateway
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            args: "--target aarch64-apple-darwin"
+          - platform: macos-latest
+            args: "--target x86_64-apple-darwin"
+          - platform: windows-latest
+            args: ""
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || 'x86_64-pc-windows-msvc' }}
+      - name: Install Tauri CLI
+        working-directory: apps/laya-desktop
+        run: npm install
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: apps/laya-desktop
+          tagName: ${{ github.ref_name }}
+          releaseName: "Laya Gateway ${{ github.ref_name }}"
+          releaseBody: "Installable macOS (.dmg/.app) and Windows (.exe/.msi) bundles for Laya Gateway."
+          releaseDraft: false
+          prerelease: false
+          args: ${{ matrix.args }}
+
+  package-antigravity-plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage self-contained laya-gateway plugin bundle
+        run: |
+          mkdir -p dist/laya-gateway/backend
+          cp -R plugins/laya-gateway/. dist/laya-gateway/
+          rm -rf dist/laya-gateway/tests
+          cp server.py config.py schemas.py laya_client.py dist/laya-gateway/backend/
+          (cd dist && zip -r "laya-gateway-antigravity-plugin-${{ github.ref_name }}.zip" laya-gateway)
+      - name: Attach plugin bundle to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/laya-gateway-antigravity-plugin-${{ github.ref_name }}.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

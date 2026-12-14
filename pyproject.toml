@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "laya-local-service"
+version = "3.2.0"
+description = "Local System 1 Decision API service, Gateway, and lightweight LayaClient SDK"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [
+  { name = "Laya Gateway Contributors" },
+]
+keywords = ["laya", "decision-api", "system-1", "nlp", "multilingual", "persian", "fastapi", "mcp"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "httpx>=0.27.0",
+  "pydantic>=2.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/sara-sarsh/laya-gateway"
+Repository = "https://github.com/sara-sarsh/laya-gateway"
+Issues = "https://github.com/sara-sarsh/laya-gateway/issues"
+
+[project.optional-dependencies]
+server = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0",
+  "laya>=0.3.20",
+]
+
+[tool.setuptools]
+py-modules = ["laya_client"]
