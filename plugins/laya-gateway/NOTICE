@@ -1,0 +1,5 @@
+Laya Gateway Antigravity Plugin
+Copyright 2026 Laya Gateway Contributors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+Depends on upstream `laya` (convaiinnovations/laya, Apache License 2.0) when running the Python backend.

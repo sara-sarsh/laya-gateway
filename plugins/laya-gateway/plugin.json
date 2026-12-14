@@ -1,0 +1,22 @@
+{
+  "name": "laya-gateway",
+  "displayName": "Laya Gateway",
+  "version": "3.2.0",
+  "license": "Apache-2.0",
+  "description": "Hybrid System 1 Decision API Gateway, live multi-client traffic monitor, MCP tools, and multilingual routing rules for Laya.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Laya Gateway Contributors",
+    "url": "https://github.com/sara-sarsh/laya-gateway"
+  },
+  "homepage": "https://github.com/sara-sarsh/laya-gateway",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sara-sarsh/laya-gateway"
+  },
+  "suggestedPrompts": [
+    "Check Laya Gateway status, runtime environment, and verify multilingual routing",
+    "Classify urgency and sentiment on a sample Persian or English text using Laya",
+    "Integrate LayaClient with confidence gating (< 0.70 fallback) into this project"
+  ]
+}

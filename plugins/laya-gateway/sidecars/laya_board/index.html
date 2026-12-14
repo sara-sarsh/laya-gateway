@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="frame-src 'none'; child-src 'none'; object-src 'none'; base-uri 'none'" />
+    <title>Laya Gateway</title>
+    <script src="/preload.js"></script>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="loading" class="loading" aria-live="polite" aria-busy="true">
+      <div class="skel-header">
+        <span class="skel skel-line" style="width: 44%; height: 14px"></span>
+        <span class="skel skel-line" style="width: 28%"></span>
+      </div>
+      <div class="skel-tabs">
+        <span class="skel skel-tab"></span>
+        <span class="skel skel-tab"></span>
+        <span class="skel skel-tab"></span>
+        <span class="skel skel-tab"></span>
+      </div>
+      <div class="skel-rows" aria-hidden="true">
+        <span class="skel skel-line" style="width: 92%; height: 78px"></span>
+        <span class="skel skel-line" style="width: 100%; height: 112px"></span>
+      </div>
+    </div>
+
+    <div id="app-shell" class="board hidden">
+      <header class="header">
+        <div class="header-row">
+          <div class="brand-cluster">
+            <span id="status-dot" class="live-dot dot-stopped" aria-hidden="true"></span>
+            <h1 class="brand-title" data-i18n="appTitle">Laya Gateway</h1>
+            <span id="hybrid-mode-badge" class="mode-chip" dir="ltr">embedded</span>
+          </div>
+          <div class="header-actions">
+            <button id="copy-url-btn" class="ghost-btn sm mono-btn" type="button" title="Copy Gateway URL" dir="ltr">
+              <span id="gateway-port-pill">:8100</span>
+            </button>
+            <button id="lang-toggle-btn" class="ghost-btn sm" type="button" aria-label="Switch Language">فا</button>
+            <button id="toggle-backend-btn" class="primary-btn sm" type="button" data-i18n="startBackend">
+              Start
+            </button>
+          </div>
+        </div>
+
+        <nav class="tabs" role="tablist" aria-label="Laya Gateway views">
+          <button type="button" role="tab" id="tabbtn-playground" aria-controls="tab-playground" aria-selected="true" tabindex="0" data-tab="playground" class="tab active" data-i18n="tabPlayground">Playground</button>
+          <button type="button" role="tab" id="tabbtn-traffic" aria-controls="tab-traffic" aria-selected="false" tabindex="-1" data-tab="traffic" class="tab">
+            <span data-i18n="tabTraffic">Traffic</span>
+            <span id="traffic-tab-count" class="tab-count"></span>
+          </button>
+          <button type="button" role="tab" id="tabbtn-connect" aria-controls="tab-connect" aria-selected="false" tabindex="-1" data-tab="connect" class="tab" data-i18n="tabConnect">Connect</button>
+          <button type="button" role="tab" id="tabbtn-settings" aria-controls="tab-settings" aria-selected="false" tabindex="-1" data-tab="settings" class="tab" data-i18n="tabSettings">Settings</button>
+        </nav>
+      </header>
+
+      <main class="main">
+        <div id="setup-card" class="notice-strip hidden" role="status" aria-live="polite">
+          <div class="notice-copy">
+            <strong data-i18n="setupTitle">Python runtime not ready</strong>
+            <span id="setup-desc" class="muted-text" data-i18n="setupDesc">Install isolated Laya dependencies with one click.</span>
+          </div>
+          <button id="setup-runtime-btn" class="primary-btn sm" type="button" data-i18n="setupBtn">
+            Setup Runtime
+          </button>
+        </div>
+
+        <!-- TAB 1: Playground -->
+        <section id="tab-playground" class="tab-body active" role="tabpanel" aria-labelledby="tabbtn-playground">
+          <div class="meta-strip">
+            <span class="meta-item"><span class="muted-text" data-i18n="backendLabel">Backend:</span> <strong id="backend-state-text">Stopped</strong></span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="meta-item"><span class="muted-text" data-i18n="modelLabel">Models:</span> <strong id="loaded-models-text" dir="ltr">auto / none</strong></span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span id="endpoint-meta-url" class="meta-item mono-muted" dir="ltr">http://127.0.0.1:8100</span>
+          </div>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2 data-i18n="playgroundTitle">Decision Playground</h2>
+              <span class="muted-text sm-text" data-i18n="playgroundHint">Auto-routes English &amp; Persian</span>
+            </div>
+
+            <div class="preset-row" role="group" aria-label="Test presets">
+              <button type="button" class="chip-btn active" data-preset="urgency" data-i18n="presetUrgency">Urgency</button>
+              <button type="button" class="chip-btn" data-preset="sentiment" data-i18n="presetSentiment">Sentiment</button>
+              <button type="button" class="chip-btn" data-preset="severity" data-i18n="presetSeverity">Severity</button>
+              <button type="button" class="chip-btn" data-preset="persian" data-i18n="presetPersian">Persian</button>
+              <button type="button" class="chip-btn" data-preset="custom" data-i18n="presetCustom">Custom</button>
+            </div>
+
+            <div id="custom-question-box" class="custom-q hidden">
+              <div class="custom-q-row">
+                <label class="field-inline">
+                  <span data-i18n="customTypeLabel">Type</span>
+                  <span class="select sm">
+                    <select id="custom-q-type">
+                      <option value="noul">noul (Yes/No)</option>
+                      <option value="choice">choice (Pick 1)</option>
+                      <option value="score">score (Rubric)</option>
+                    </select>
+                  </span>
+                </label>
+                <label class="field-inline grow">
+                  <span data-i18n="customInstLabel">Question</span>
+                  <input id="custom-q-inst" type="text" dir="auto" value="Does this require immediate engineering action?" />
+                </label>
+              </div>
+              <label id="custom-criteria-wrap" class="field-inline hidden">
+                <span data-i18n="customCriteriaLabel">Options / Rubric (comma-separated)</span>
+                <input id="custom-q-criteria" type="text" dir="auto" value="low, medium, high, critical" />
+              </label>
+            </div>
+
+            <textarea id="test-input" class="prompt-input" rows="3" dir="auto" placeholder="Paste text or JSON state to classify..."></textarea>
+
+            <div class="action-bar">
+              <button id="test-route-btn" class="ghost-btn" type="button" data-i18n="runRouteTest">Dry-Run Route</button>
+              <button id="test-predict-btn" class="primary-btn" type="button" data-i18n="runPredictTest">Run Predict</button>
+            </div>
+
+            <div id="result-card" class="result-card hidden">
+              <div class="result-head">
+                <div class="result-badges">
+                  <span id="result-model-pill" class="pill pill-primary" dir="ltr">multilingual</span>
+                  <span id="result-latency-pill" class="pill" dir="ltr">- ms</span>
+                </div>
+                <span id="result-reason" class="muted-text sm-text" dir="ltr"></span>
+              </div>
+              <div id="result-answers" class="result-answers"></div>
+              <details id="raw-json-details" class="subtle-details">
+                <summary data-i18n="rawJsonLabel">Raw JSON</summary>
+                <pre id="test-output" class="code-block" dir="ltr">{}</pre>
+              </details>
+            </div>
+          </section>
+
+          <details id="logs-details" class="panel details-panel">
+            <summary class="details-summary">
+              <span data-i18n="logsTitle">Backend &amp; Gateway Logs</span>
+              <span class="spacer"></span>
+              <span id="logs-count-badge" class="count-pill" dir="ltr">0</span>
+            </summary>
+            <div class="logs-toolbar">
+              <button id="clear-logs-btn" class="ghost-btn sm" type="button" data-i18n="clearLogs">Clear logs</button>
+            </div>
+            <pre id="logs-box" class="logs-box" dir="ltr"></pre>
+          </details>
+        </section>
+
+        <!-- TAB 2: Traffic -->
+        <section id="tab-traffic" class="tab-body" role="tabpanel" aria-labelledby="tabbtn-traffic">
+          <div class="traffic-head">
+            <div class="kpi-inline">
+              <span><strong id="kpi-total-count" dir="ltr">0</strong> <span class="muted-text" data-i18n="kpiTotal">req</span></span>
+              <span class="meta-sep">·</span>
+              <span><strong id="kpi-clients-count" dir="ltr">0</strong> <span class="muted-text" data-i18n="kpiClients">clients</span></span>
+              <span class="meta-sep">·</span>
+              <span><strong id="kpi-latency-text" dir="ltr">0 ms</strong> <span class="muted-text" data-i18n="kpiAvg">avg</span></span>
+              <span class="meta-sep">·</span>
+              <span><strong id="kpi-error-count" dir="ltr">0</strong> <span class="muted-text" data-i18n="kpiErr">err</span></span>
+            </div>
+            <div class="inline-actions">
+              <button id="traffic-pause-btn" class="ghost-btn sm" type="button" data-i18n="pauseLive">Pause</button>
+              <button id="traffic-export-btn" class="ghost-btn sm" type="button" data-i18n="exportJson">Export</button>
+              <button id="traffic-clear-btn" class="ghost-btn sm" type="button" data-i18n="clearLogs">Clear</button>
+            </div>
+          </div>
+
+          <div id="traffic-clients-grid" class="client-chips"></div>
+          <div id="traffic-sparkline" class="sparkline-bars" dir="ltr"></div>
+
+          <div id="traffic-events-list" class="events-feed"></div>
+
+          <section id="inspector-card" class="panel hidden">
+            <div class="panel-head">
+              <div class="segmented" role="group" aria-label="Payload view">
+                <button type="button" id="insp-tab-resp" class="seg-btn active" data-insp="resp" data-i18n="respPayload">Response</button>
+                <button type="button" id="insp-tab-req" class="seg-btn" data-insp="req" data-i18n="reqPayload">Request</button>
+              </div>
+              <span id="inspector-meta" class="muted-text sm-text" dir="ltr">-</span>
+              <button id="inspector-copy-btn" class="ghost-btn sm" type="button" data-i18n="copyBtn">Copy</button>
+            </div>
+            <pre id="inspector-body" class="code-block inspector-pre" dir="ltr">{}</pre>
+          </section>
+        </section>
+
+        <!-- TAB 3: Connect -->
+        <section id="tab-connect" class="tab-body" role="tabpanel" aria-labelledby="tabbtn-connect">
+          <section class="panel">
+            <div class="panel-head">
+              <h2 data-i18n="connectPromptTitle">1. Connect Any Project via Agent</h2>
+              <div class="inline-actions">
+                <button id="send-chat-prompt-btn" class="primary-btn sm hidden" type="button" data-i18n="sendPromptBtn">Send to Chat</button>
+                <button class="ghost-btn sm copy-btn" type="button" data-copy-target="guide-agent-prompt" data-i18n="copyBtn">Copy</button>
+              </div>
+            </div>
+            <p class="muted-text sm-text" data-i18n="connectPromptNote">Open your target project and send this prompt — Laya Gateway listens globally on port 8100.</p>
+            <pre id="guide-agent-prompt" class="code-block prose-block" dir="auto"></pre>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2 data-i18n="guidePythonTitle">2. Python SDK (LayaClient)</h2>
+              <button class="ghost-btn sm copy-btn" type="button" data-copy-target="guide-python-code" data-i18n="copyBtn">Copy</button>
+            </div>
+            <pre id="guide-python-code" class="code-block" dir="ltr"></pre>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2 data-i18n="guideCurlTitle">3. Terminal Test (Proxy-Safe)</h2>
+              <button class="ghost-btn sm copy-btn" type="button" data-copy-target="guide-curl-code" data-i18n="copyBtn">Copy</button>
+            </div>
+            <pre id="guide-curl-code" class="code-block" dir="ltr"></pre>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2 data-i18n="guideMcpTitle">4. Native MCP Tools</h2>
+            </div>
+            <div id="guide-mcp-list" class="mcp-list"></div>
+          </section>
+        </section>
+
+        <!-- TAB 4: Settings -->
+        <section id="tab-settings" class="tab-body" role="tabpanel" aria-labelledby="tabbtn-settings">
+          <form id="settings-form" class="settings-stack">
+            <section class="panel">
+              <div class="panel-head">
+                <h2 data-i18n="essentialsTitle">Essentials</h2>
+                <span class="muted-text sm-text" data-i18n="sharedNote">Synced with Desktop App</span>
+              </div>
+
+              <div class="form-grid">
+                <label class="field">
+                  <span data-i18n="projectLang">Default Language</span>
+                  <select id="project_lang" name="project_lang" dir="ltr">
+                    <option value="auto">Auto (EN + Multilingual)</option>
+                    <option value="fa">Persian / Multilingual</option>
+                    <option value="en">English</option>
+                    <option value="typed-decisions">Typed Decisions (EN)</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span data-i18n="deviceLabel">Compute Device</span>
+                  <select id="device" name="device" dir="ltr">
+                    <option value="">Auto (MPS / CUDA / CPU)</option>
+                    <option value="mps">Apple Silicon (MPS)</option>
+                    <option value="cuda">NVIDIA GPU (CUDA)</option>
+                    <option value="cpu">CPU</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="switch-list">
+                <label class="switch-row">
+                  <span data-i18n="autoStartLabel">Auto-start backend on incoming request</span>
+                  <span class="switch">
+                    <input id="auto_start_on_request" name="auto_start_on_request" type="checkbox" />
+                    <span class="switch-track" aria-hidden="true"></span>
+                  </span>
+                </label>
+                <label class="switch-row">
+                  <span data-i18n="preloadLabel">Preload models on startup</span>
+                  <span class="switch">
+                    <input id="preload" name="preload" type="checkbox" />
+                    <span class="switch-track" aria-hidden="true"></span>
+                  </span>
+                </label>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2 data-i18n="runtimeDiagTitle">Runtime &amp; Models</h2>
+                <button id="settings-setup-btn" class="ghost-btn sm" type="button" data-i18n="setupBtn">Setup Runtime</button>
+              </div>
+              <div id="env-pills" class="env-pills"></div>
+            </section>
+
+            <details class="panel details-panel">
+              <summary class="details-summary">
+                <span data-i18n="advancedTitle">Advanced &amp; Offline Paths</span>
+              </summary>
+              <div class="form-grid advanced-grid">
+                <label class="field">
+                  <span data-i18n="gatewayPort">Gateway Port</span>
+                  <input id="gateway_port" name="gateway_port" type="number" min="1024" max="65535" required />
+                </label>
+                <label class="field">
+                  <span data-i18n="backendPort">Backend Port</span>
+                  <input id="backend_port" name="backend_port" type="number" min="1024" max="65535" required />
+                </label>
+                <label class="field field-full">
+                  <span data-i18n="projectDir">Server Directory (server.py)</span>
+                  <input id="project_dir" name="project_dir" type="text" dir="ltr" placeholder="Auto-detected or via Setup Runtime" />
+                </label>
+                <label class="field field-full">
+                  <span data-i18n="pythonPath">Python Executable Override</span>
+                  <input id="python_path" name="python_path" type="text" dir="ltr" placeholder="auto (.venv)" />
+                </label>
+                <label class="field">
+                  <span data-i18n="multilingualPath">Offline Multilingual Model</span>
+                  <input id="multilingual_model_path" name="multilingual_model_path" type="text" dir="ltr" placeholder="./models/multilingual" />
+                </label>
+                <label class="field">
+                  <span data-i18n="englishPath">Offline English Model</span>
+                  <input id="english_model_path" name="english_model_path" type="text" dir="ltr" placeholder="./models/english" />
+                </label>
+                <label class="field">
+                  <span data-i18n="typedDecisionsPath">Offline Typed-Decisions</span>
+                  <input id="typed_decisions_model_path" name="typed_decisions_model_path" type="text" dir="ltr" placeholder="./models/typed-decisions" />
+                </label>
+                <label class="field">
+                  <span data-i18n="maxLoaded">Max Models in RAM</span>
+                  <input id="max_loaded" name="max_loaded" type="number" min="1" max="3" required />
+                </label>
+                <label class="field field-full">
+                  <span data-i18n="apiKey">API Key (LAYA_API_KEY)</span>
+                  <input id="api_key" name="api_key" type="password" dir="ltr" autocomplete="off" placeholder="Leave blank for none" />
+                </label>
+                <label id="clear-api-key-row" class="check field-full hidden">
+                  <input id="clear_api_key" name="clear_api_key" type="checkbox" />
+                  <span data-i18n="clearApiKeyLabel">Clear saved API key</span>
+                </label>
+              </div>
+            </details>
+
+            <div class="action-bar">
+              <button class="primary-btn" type="submit" data-i18n="saveSettings">Save Settings</button>
+              <button id="save-restart-btn" class="ghost-btn" type="button" data-i18n="saveAndRestart">Save &amp; Restart</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
