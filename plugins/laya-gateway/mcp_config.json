@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gateway": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/mcp/laya_mcp.mjs"]
+    }
+  }
+}

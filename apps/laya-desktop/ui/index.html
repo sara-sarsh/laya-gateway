@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laya Gateway</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span id="status-dot" class="dot dot-stopped"></span>
+          <div>
+            <h1 data-i18n="appTitle">Laya Gateway</h1>
+            <p class="subtitle" data-i18n="appSubtitle">گیت‌وی دسکتاپ و مدیر سرویس تصمیم‌گیری محلی</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="lang-toggle-btn" class="btn btn-ghost" type="button">EN</button>
+          <button id="toggle-backend-btn" class="btn btn-primary" type="button" data-i18n="startBackend">
+            روشن کردن بک‌اند
+          </button>
+        </div>
+      </header>
+
+      <section class="status-grid">
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="backendStatus">وضعیت بک‌اند</span>
+          <strong id="backend-state-text">خاموش</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="gatewayEndpoint">آدرس گیت‌وی (برای پروژه‌ها)</span>
+          <strong id="gateway-url-text" dir="ltr">http://127.0.0.1:8100</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="activeModel">مدل پیش‌فرض / لودشده</span>
+          <strong id="loaded-models-text">-</strong>
+        </div>
+      </section>
+
+      <nav class="tabs-bar" aria-label="View Switcher">
+        <button id="tab-control-btn" class="tab-btn active" type="button" data-tab="control" data-i18n="tabControl">
+          تنظیمات و کنترل
+        </button>
+        <button id="tab-traffic-btn" class="tab-btn" type="button" data-tab="traffic">
+          <span data-i18n="tabTraffic">ترافیک زنده و کلاینت‌ها</span>
+          <span id="traffic-tab-count" class="tab-pill">0</span>
+        </button>
+        <button id="tab-guide-btn" class="tab-btn" type="button" data-tab="guide" data-i18n="tabGuide">
+          راهنمای استفاده و اتصال
+        </button>
+      </nav>
+
+      <main id="view-control" class="panels">
+        <section class="card">
+          <div class="card-head">
+            <h2 data-i18n="settingsTitle">تنظیمات پروژه و زبان</h2>
+            <span id="save-badge" class="badge hidden" data-i18n="saved">ذخیره شد</span>
+          </div>
+          <form id="settings-form" class="form-grid">
+            <label class="field">
+              <span data-i18n="projectLang">زبان پیش‌فرض پروژه</span>
+              <select id="project_lang" name="project_lang">
+                <option value="auto">خودکار (Auto: فارسی → multilingual، انگلیسی → english)</option>
+                <option value="fa">فارسی / چندزبانه (multilingual)</option>
+                <option value="en">انگلیسی (english)</option>
+                <option value="typed-decisions">Typed Decisions (انگلیسی تخصصی)</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span data-i18n="deviceLabel">سخت‌افزار پردازش (Device)</span>
+              <select id="device" name="device">
+                <option value="">خودکار (Auto: MPS / CUDA / CPU)</option>
+                <option value="mps">Apple Silicon (MPS)</option>
+                <option value="cuda">NVIDIA GPU (CUDA)</option>
+                <option value="cpu">CPU</option>
+              </select>
+            </label>
+
+            <label class="field field-full">
+              <span data-i18n="gatewayPort">پورت گیت‌وی (برای اتصال سرویس‌ها و کلاینت‌ها)</span>
+              <input id="gateway_port" name="gateway_port" type="number" min="1024" max="65535" required />
+            </label>
+
+            <label class="field">
+              <span data-i18n="backendPort">پورت داخلی بک‌اند پایتون</span>
+              <input id="backend_port" name="backend_port" type="number" min="1024" max="65535" required />
+            </label>
+
+            <label class="field field-full">
+              <span data-i18n="projectDir">مسیر پوشه پروژه Laya (محل قرارگیری server.py و .venv)</span>
+              <input id="project_dir" name="project_dir" type="text" dir="ltr" placeholder="/path/to/laya" required />
+            </label>
+
+            <label class="field field-full">
+              <span data-i18n="pythonPath">مسیر مفسر Python (اختیاری - خالی = تشخیص خودکار .venv)</span>
+              <input id="python_path" name="python_path" type="text" dir="ltr" placeholder="auto (.venv/bin/python or .venv\Scripts\python.exe)" />
+            </label>
+
+            <label class="field field-full">
+              <span data-i18n="multilingualPath">مسیر پوشه لوکال مدل فارسی/چندزبانه (اختیاری - برای اجرای آفلاین)</span>
+              <input id="multilingual_model_path" name="multilingual_model_path" type="text" dir="ltr" placeholder="./models/multilingual" />
+            </label>
+
+            <label class="field">
+              <span data-i18n="englishPath">مسیر پوشه لوکال مدل انگلیسی (اختیاری)</span>
+              <input id="english_model_path" name="english_model_path" type="text" dir="ltr" placeholder="./models/english" />
+            </label>
+
+            <label class="field">
+              <span data-i18n="typedDecisionsPath">مسیر مدل Typed Decisions (اختیاری)</span>
+              <input id="typed_decisions_model_path" name="typed_decisions_model_path" type="text" dir="ltr" placeholder="./models/typed-decisions" />
+            </label>
+
+            <label class="field">
+              <span data-i18n="maxLoaded">حداکثر مدل هم‌زمان در RAM</span>
+              <input id="max_loaded" name="max_loaded" type="number" min="1" max="3" required />
+            </label>
+
+            <label class="field">
+              <span data-i18n="apiKey">کلید API اختیاری (LAYA_API_KEY)</span>
+              <input id="api_key" name="api_key" type="password" dir="ltr" placeholder="خالی = بدون احراز هویت محلی" />
+            </label>
+
+            <div class="toggles field-full">
+              <label class="check">
+                <input id="auto_start_on_request" name="auto_start_on_request" type="checkbox" />
+                <span data-i18n="autoStartLabel">بیدار کردن خودکار بک‌اند هنگام دریافت درخواست از پروژه‌ها</span>
+              </label>
+              <label class="check">
+                <input id="preload" name="preload" type="checkbox" />
+                <span data-i18n="preloadLabel">پیش‌بارگذاری مدل‌ها در زمان روشن شدن بک‌اند (Preload)</span>
+              </label>
+            </div>
+
+            <div class="form-actions field-full">
+              <button class="btn btn-primary" type="submit" data-i18n="saveSettings">ذخیره تنظیمات</button>
+              <button id="save-restart-btn" class="btn btn-secondary" type="button" data-i18n="saveAndRestart">ذخیره و ری‌استارت بک‌اند</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="side-column">
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="quickTestTitle">تست سریع روتینگ گیت‌وی</h2>
+              <button id="test-route-btn" class="btn btn-secondary btn-sm" type="button" data-i18n="runRouteTest">تست /route</button>
+            </div>
+            <textarea id="test-input" rows="3" placeholder="متن نمونه را وارد کنید...">شاخص کل بورس امروز با رشد گروه پالایشی مثبت بسته شد.</textarea>
+            <pre id="test-output" class="code-box" dir="ltr">{ "waiting": true }</pre>
+          </div>
+
+          <div class="card logs-card">
+            <div class="card-head">
+              <h2 data-i18n="logsTitle">لاگ زنده بک‌اند</h2>
+              <button id="clear-logs-btn" class="btn btn-ghost btn-sm" type="button" data-i18n="clearLogs">پاک کردن</button>
+            </div>
+            <pre id="logs-box" class="logs-box" dir="ltr"></pre>
+          </div>
+        </section>
+      </main>
+
+      <section id="view-traffic" class="traffic-view hidden">
+        <div class="traffic-toolbar">
+          <div class="traffic-kpis">
+            <div class="kpi-mini">
+              <span class="stat-label" data-i18n="kpiClients">کلاینت‌های متصل</span>
+              <strong id="kpi-clients-count">0</strong>
+            </div>
+            <div class="kpi-mini">
+              <span class="stat-label" data-i18n="kpiTotal">کل درخواست‌ها</span>
+              <strong id="kpi-total-count">0</strong>
+            </div>
+            <div class="kpi-mini">
+              <span class="stat-label" data-i18n="kpiInFlight">در حال پردازش</span>
+              <strong id="kpi-inflight-count">0</strong>
+            </div>
+            <div class="kpi-mini">
+              <span class="stat-label" data-i18n="kpiAvgLatency">میانگین پاسخ / خطا</span>
+              <strong id="kpi-latency-text">0 ms / 0</strong>
+            </div>
+          </div>
+          <div class="traffic-actions">
+            <button id="traffic-pause-btn" class="btn btn-secondary btn-sm" type="button" data-i18n="pauseLive">توقف موقت</button>
+            <button id="traffic-clear-btn" class="btn btn-ghost btn-sm" type="button" data-i18n="clearLogs">پاک کردن</button>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 data-i18n="connectedAppsTitle">اپلیکیشن‌ها و کلاینت‌های متصل</h2>
+            <button id="traffic-filter-all-btn" class="btn btn-ghost btn-sm" type="button" data-i18n="showAllClients">نمایش همه</button>
+          </div>
+          <div id="traffic-clients-grid" class="clients-grid"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 data-i18n="latencyChartTitle">نمودار زمان پاسخ و وضعیت آخرین درخواست‌ها</h2>
+            <span id="traffic-filter-label" class="badge hidden"></span>
+          </div>
+          <div id="traffic-sparkline" class="sparkline-bars" dir="ltr"></div>
+        </section>
+
+        <div class="traffic-split">
+          <section class="card">
+            <div class="card-head">
+              <h2 data-i18n="timelineTitle">تایم‌لاین درخواست‌ها</h2>
+            </div>
+            <div id="traffic-events-list" class="events-list"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <h2 data-i18n="inspectorTitle">جزئیات درخواست و پاسخ (JSON)</h2>
+              <span id="inspector-meta" class="muted-meta" dir="ltr">-</span>
+            </div>
+            <div class="inspector-panes">
+              <div>
+                <div class="pane-label" data-i18n="reqPayload">بدنه درخواست (Request)</div>
+                <pre id="inspector-req" class="code-box inspector-box" dir="ltr">{}</pre>
+              </div>
+              <div>
+                <div class="pane-label" data-i18n="respPayload">بدنه پاسخ (Response)</div>
+                <pre id="inspector-resp" class="code-box inspector-box" dir="ltr">{}</pre>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="view-guide" class="guide-grid hidden">
+        <article class="card">
+          <div class="card-head">
+            <h2 data-i18n="guideTrayTitle">۱. نوار وضعیت بالا (Status Bar) و بیدارسازی خودکار</h2>
+          </div>
+          <ul class="guide-list" id="guide-tray-list"></ul>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2 data-i18n="guideAgentTitle">۲. پرامپت آماده برای اتصال پروژه‌های شما به Laya</h2>
+            <button class="btn btn-secondary btn-sm copy-btn" type="button" data-copy-target="guide-agent-prompt" data-i18n="copyBtn">کپی</button>
+          </div>
+          <p class="guide-note" data-i18n="guideAgentNote"></p>
+          <pre id="guide-agent-prompt" class="code-box guide-prose-box"></pre>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2 data-i18n="guidePythonTitle">۳. اتصال مستقیم در پایتون (LayaClient)</h2>
+            <button class="btn btn-secondary btn-sm copy-btn" type="button" data-copy-target="guide-python-code" data-i18n="copyBtn">کپی</button>
+          </div>
+          <pre id="guide-python-code" class="code-box" dir="ltr"></pre>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2 data-i18n="guideCurlTitle">۴. تست سریع از ترمینال (curl) و اندپوینت‌ها</h2>
+            <button class="btn btn-secondary btn-sm copy-btn" type="button" data-copy-target="guide-curl-code" data-i18n="copyBtn">کپی</button>
+          </div>
+          <pre id="guide-curl-code" class="code-box" dir="ltr"></pre>
+          <div class="endpoints-mini" id="guide-endpoints-list"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2 data-i18n="guideSkillTitle">۵. نصب مهارت سراسری (Global Skill)</h2>
+            <button class="btn btn-secondary btn-sm copy-btn" type="button" data-copy-target="guide-skill-code" data-i18n="copyBtn">کپی</button>
+          </div>
+          <p class="guide-note" data-i18n="guideSkillNote"></p>
+          <pre id="guide-skill-code" class="code-box" dir="ltr"></pre>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2 data-i18n="guideOfflineTitle">۶. مدل‌های آفلاین، زبان فارسی و نکات مهم</h2>
+          </div>
+          <ul class="guide-list" id="guide-tips-list"></ul>
+        </article>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
