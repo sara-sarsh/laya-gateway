@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.3.0 — 2026-12-15
+- **Instrument Console & Workstation UI Redesign**: Unified both the Antigravity Sidecar (`laya_board`) and Desktop Tray UI (`apps/laya-desktop/ui`) around an animated inline SVG **Signal Topology** schematic, **RAM Residency** slot meters, live Persian/Latin script detection badge, calibrated `noul` / `choice` / `score` (`legend`-aware) visualizers with explicit `0.70` System-2 escalation markers, and **Schema `/decide`** builder + structured confidence table.
+- **Observatory Telemetry Upgrade**: Replaced basic latency bars with an interactive SVG latency + trend area chart with `2xx`/`4xx`/`5xx` hover tooltips and a 3-mode Payload Inspector (`Calibrated` | `Response` | `Request`).
+- **GatewayBridge Adapter & Fixes**: Added `/api/test-decide` to `sidecars/laya_board/main.mjs`, fixed Tauri `api_key` preservation on settings save, verified zero console/accessibility errors in Chromium, and added `tests/ui_core.test.mjs`.
+
 ## 3.2.0 — 2026-12-14
 - **Open-Source Release (Apache-2.0)**: Switched repository and plugin metadata to **Apache License 2.0** with [`NOTICE`](../../NOTICE) upstream attribution for `convaiinnovations/laya`, bilingual English (`README.md`) & Persian (`README.fa.md`) documentation, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, and GitHub issue templates.
 - **Non-Blocking `/health` Check**: Prevented `GET /health` in `server.py` from blocking on `laya.Router._lock` during initial Hugging Face weight downloads, reporting `"model_loading": true` cleanly while weights download.

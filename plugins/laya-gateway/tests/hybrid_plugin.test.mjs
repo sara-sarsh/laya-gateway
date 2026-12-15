@@ -361,7 +361,12 @@ test('Sidecar board registers static assets and hybrid snapshot/config routes', 
     assert.match(html, /id="result-card"/);
     assert.match(html, /id="inspector-card"/);
     assert.match(html, /id="logs-details"/);
+    assert.match(html, /id="topology-svg"/);
+    assert.match(html, /id="ram-slots-grid"/);
+    assert.match(html, /id="decide-schema-input"/);
     assert.match(html, /class="preset-row"/);
+
+    assert.equal(apis.has('POST /api/test-decide'), true);
 
     const cssResp = await apis.get('GET /styles.css')();
     assert.equal(cssResp.contentType, 'text/css; charset=utf-8');

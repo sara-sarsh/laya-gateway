@@ -119,4 +119,4 @@ flowchart TB
 - **الگوی شاخه‌ها (`senior-git-workflow`):** توسعه در شاخه‌های مجزا (`feat/*`، `fix/*`، `docs/*`، `chore/*`) ← ادغام `--no-ff` در `develop` ← ادغام `--no-ff` در `main` + تگ SemVer (`v2.x.x`).
 - **[.github/workflows/ci.yml](../.github/workflows/ci.yml):** اجرای تست‌های پایتون (`ubuntu-latest`) و تست‌های Rust (`macos-latest` و `windows-latest`) در هر Push/PR.
 - **[.github/workflows/release.yml](../.github/workflows/release.yml):** ساخت خودکار بسته‌های نصبی مک (`.dmg`، `.app.tar.gz`) و ویندوز (`.exe`، `.msi`) روی هر تگ `v*` و انتشار در GitHub Releases.
-- **[apps/laya-desktop/scripts/build_macos_dmg.sh](../apps/laya-desktop/scripts/build_macos_dmg.sh):** اسکریپت ساخت محلی `dist/Laya Gateway.app` و `dist/Laya-Gateway-3.2.0-arm64.dmg` روی مک اپل سیلیکون.
+- **[apps/laya-desktop/scripts/build_macos_dmg.sh](../apps/laya-desktop/scripts/build_macos_dmg.sh):** اسکریپت ساخت محلی `dist/Laya Gateway.app` و `dist/Laya-Gateway-3.3.0-arm64.dmg` روی مک اپل سیلیکون.
