@@ -83,10 +83,10 @@ cd apps/laya-desktop/src-tauri && cargo test --locked
 ```bash
 ./apps/laya-desktop/scripts/build_macos_dmg.sh
 ```
-خروجی در پوشه `dist/` قرار می‌گیرد (`dist/Laya Gateway.app` و `dist/Laya-Gateway-3.2.0-arm64.dmg`).
+خروجی در پوشه `dist/` قرار می‌گیرد (`dist/Laya Gateway.app` و `dist/Laya-Gateway-3.3.0-arm64.dmg`).
 
 ### ساخت نصاب ویندوز (`.exe` / `.msi`)
-ورک‌فلوی [`.github/workflows/release.yml`](../.github/workflows/release.yml) با هر تگ نسخه (مثل `v3.2.0`) روی `windows-latest` و `macos-latest` بسته‌های نصبی را خودکار می‌سازد و در GitHub Releases منتشر می‌کند.
+ورک‌فلوی [`.github/workflows/release.yml`](../.github/workflows/release.yml) با هر تگ نسخه (مثل `v3.3.0`) روی `windows-latest` و `macos-latest` بسته‌های نصبی را خودکار می‌سازد و در GitHub Releases منتشر می‌کند.
 
 ---
 
@@ -103,6 +103,6 @@ cd apps/laya-desktop/src-tauri && cargo test --locked
 
 ## ۶. چک‌لیست تست و تمرین
 - [ ] تست‌های Python (`18` تست) و Rust (`6` تست) را بدون خطا اجرا کنید.
-- [ ] فایل `dist/Laya-Gateway-3.2.0-arm64.dmg` را باز کنید و `Laya Gateway.app` را اجرا کنید.
+- [ ] فایل `dist/Laya-Gateway-3.3.0-arm64.dmg` را باز کنید و `Laya Gateway.app` را اجرا کنید.
 - [ ] از آیکون بالای صفحه (Status Bar) دکمه `Turn ON Backend` را بزنید و سبز شدن وضعیت را ببینید.
 - [ ] در تب Quick Test یک جمله فارسی بورس را روی `/route` تست کنید و ببینید مدل `multilingual` انتخاب می‌شود.

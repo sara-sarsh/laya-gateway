@@ -31,7 +31,7 @@ All three test suites run in GitHub Actions (`.github/workflows/ci.yml`):
 ./.venv/bin/python test_laya.py
 
 # 2. Antigravity plugin, MCP server & sidecar UI tests (Node 20+)
-node --test plugins/laya-gateway/tests/hybrid_plugin.test.mjs
+node --test plugins/laya-gateway/tests/*.test.mjs
 
 # 3. Rust Desktop Gateway tests
 cd apps/laya-desktop/src-tauri && cargo test --locked

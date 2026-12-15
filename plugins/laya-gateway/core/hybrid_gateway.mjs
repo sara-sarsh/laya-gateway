@@ -110,7 +110,7 @@ export class HybridGateway {
 
   constructor({
     owner = 'antigravity-plugin',
-    version = '3.2.0',
+    version = '3.3.0',
     autoWatchdog = true,
     allowEmbed = true,
     adminToken = undefined,

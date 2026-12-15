@@ -5,7 +5,7 @@ ROOT_DIR="$(cd "$(dirname "$0")/../../.." && pwd)"
 TAURI_DIR="$ROOT_DIR/apps/laya-desktop/src-tauri"
 DIST_DIR="$ROOT_DIR/dist"
 APP_NAME="Laya Gateway.app"
-DMG_NAME="Laya-Gateway-3.2.0-arm64.dmg"
+DMG_NAME="Laya-Gateway-3.3.0-arm64.dmg"
 
 echo "Building release binary..."
 cd "$TAURI_DIR"
@@ -49,9 +49,9 @@ cat > "$DIST_DIR/$APP_NAME/Contents/Info.plist" << 'PLIST'
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>
-  <string>3.2.0</string>
+  <string>3.3.0</string>
   <key>CFBundleVersion</key>
-  <string>3.2.0</string>
+  <string>3.3.0</string>
   <key>LSMinimumSystemVersion</key>
   <string>11.0</string>
   <key>NSHighResolutionCapable</key>

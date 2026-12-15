@@ -113,7 +113,7 @@ See [client_example.py](client_example.py) and [.agents/skills/laya-decision-api
 
 ### Option 2: Antigravity IDE Hybrid Plugin
 
-Requires **Node.js 20+**. Includes the **Swarm-native Sidecar Control Panel** (`Playground`, `Traffic`, `Connect`, `Settings`), **stdio MCP server** (`laya_status`, `laya_control`, `laya_route`, `laya_predict`, `laya_decide`), bundled `laya-decision-api` skill, and routing rules.
+Requires **Node.js 20+**. Includes the interactive **Instrument Console** (`Playground` with live Signal Topology & `/decide` visualizer, `Observatory` latency chart & 3-tab inspector, `Connect`, and `Engine`), **stdio MCP server** (`laya_status`, `laya_control`, `laya_route`, `laya_predict`, `laya_decide`), bundled `laya-decision-api` skill, and routing rules.
 
 **macOS / Linux:**
 ```bash
@@ -201,8 +201,8 @@ Full configuration options are documented in [`.env.example`](.env.example).
 ./.venv/bin/python -m unittest discover -s tests -v
 ./.venv/bin/python test_laya.py
 
-# 2. Antigravity hybrid plugin, MCP server & sidecar tests (Node 20+)
-node --test plugins/laya-gateway/tests/hybrid_plugin.test.mjs
+# 2. Antigravity hybrid plugin, MCP server, sidecar & UI tests (Node 20+)
+node --test plugins/laya-gateway/tests/*.test.mjs
 
 # 3. Rust Desktop Gateway unit tests
 cd apps/laya-desktop/src-tauri && cargo test --locked

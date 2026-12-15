@@ -145,6 +145,13 @@ export async function createLayaBoardApp({
     return { http_status: res.status, data: res.data };
   });
 
+  sidecarApp.api('/api/test-decide', async (data) => {
+    const res = await gateway.callGatewayApi('POST', '/decide', data, {
+      'X-Client-Name': 'antigravity-ui',
+    });
+    return { http_status: res.status, data: res.data };
+  });
+
   return {
     sidecarApp,
     gateway,

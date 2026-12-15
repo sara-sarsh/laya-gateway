@@ -1,7 +1,7 @@
 {
   "name": "laya-gateway",
   "displayName": "Laya Gateway",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "license": "Apache-2.0",
   "description": "Hybrid System 1 Decision API Gateway, live multi-client traffic monitor, MCP tools, and multilingual routing rules for Laya.",
   "logo": "assets/logo.svg",

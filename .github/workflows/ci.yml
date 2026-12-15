@@ -44,4 +44,4 @@ jobs:
         with:
           node-version: "22"
       - name: Run Antigravity hybrid plugin tests
-        run: node --test plugins/laya-gateway/tests/hybrid_plugin.test.mjs
+        run: node --test plugins/laya-gateway/tests/*.test.mjs
