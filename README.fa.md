@@ -31,7 +31,7 @@
 
 ## ۱. روش اول: پلاگین یکپارچه Antigravity (`laya-gateway`)
 
-نیاز به **Node.js 20+** دارد. شامل پنل گرافیکی کناری (**Playground** با پریست‌های آماده و نوار اطمینان، **Traffic** با نمودار کلاینت‌ها و Inspector، **Connect** با ارسال مستقیم به چت و **Settings**)، سرور **MCP** (`laya_status`, `laya_control`, `laya_route`, `laya_predict`, `laya_decide`) و مهارت **`laya-decision-api`** است.
+نیاز به **Node.js 20+** دارد. شامل پنل گرافیکی مشترک برای Antigravity و Desktop است (**Playground** با توپولوژی زنده سیگنال، اسلات‌های رم، پیش‌بینی و اسکیما `/decide`، **Observatory** با نمودار SVG و Inspector سه‌حالته، **Connect** با ارسال مستقیم به چت و **Engine**)، سرور **MCP** (`laya_status`, `laya_control`, `laya_route`, `laya_predict`, `laya_decide`) و مهارت **`laya-decision-api`**.
 
 **macOS / Linux:**
 ```bash
@@ -108,7 +108,7 @@ LAYA_PORT=8100 LAYA_PROJECT_LANG=auto ./.venv/bin/python server.py
 # اجرای تست‌های پایتون، پلاگین Node.js و گیت‌وی Rust
 ./.venv/bin/python -m unittest discover -s tests -v
 ./.venv/bin/python test_laya.py
-node --test plugins/laya-gateway/tests/hybrid_plugin.test.mjs
+node --test plugins/laya-gateway/tests/*.test.mjs
 cd apps/laya-desktop/src-tauri && cargo test --locked
 ```
 
