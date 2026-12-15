@@ -111,7 +111,7 @@ def create_app(
     application = FastAPI(
         title="Laya Decision Service",
         description="High-speed Single-Pass Typed Decision API powered by Laya",
-        version="3.2.0",
+        version="3.3.0",
         lifespan=lifespan,
     )
     application.state.settings = cfg

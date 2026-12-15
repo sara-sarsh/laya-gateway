@@ -1,6 +1,6 @@
 [package]
 name = "laya-gateway"
-version = "3.2.0"
+version = "3.3.0"
 description = "Cross-platform desktop tray app and Rust HTTP gateway for Laya"
 authors = ["Laya Gateway Contributors"]
 license = "Apache-2.0"

@@ -291,7 +291,7 @@ export function createMcpServer({ gateway = new HybridGateway({ owner: 'antigrav
         result: {
           protocolVersion,
           capabilities: { tools: {} },
-          serverInfo: { name: 'laya-gateway', version: '3.2.0' },
+          serverInfo: { name: 'laya-gateway', version: '3.3.0' },
         },
       };
     }
